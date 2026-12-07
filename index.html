@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Phiếu chấm thi · E-WIT</title>
+<style>
+  html,body{margin:0;height:100%;background:#f6f4f9;font:14px -apple-system,Segoe UI,Roboto,Arial,sans-serif}
+  #top{height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#3c1a6d;color:#fff;font-size:12px}
+  #top a{color:#fff;opacity:.85}
+  #app{position:absolute;top:28px;left:0;right:0;bottom:0;width:100%;height:calc(100% - 28px);border:0;display:block}
+  #wait,#msg{position:absolute;top:28px;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#5b2a86}
+  #msg{display:none;color:#c5221f;font-weight:600}
+</style>
+</head>
+<body>
+<div id="top"><span>E-WIT · Phiếu chấm thi</span><a id="direct" href="#" target="_top" rel="noopener">Mở trực tiếp ↗</a></div>
+<div id="wait">Đang mở phiếu chấm…</div>
+<div id="msg"></div>
+<script>
+  // ===== CẤU HÌNH: link /exec của web app (Apps Script → Triển khai → Quản lý các bản triển khai) =====
+  // Khi chuyển sang tài khoản admin@ hoặc triển khai mới, chỉ cần sửa dòng này.
+  var EXEC = 'https://script.google.com/macros/s/AKfycbwV8sOvA63voZQZdiJAbzzUTBK5EjZ4hOxXTkVL7wr2HMlSjvw-DJ7i9gOxN38O9kYq/exec';
+
+  var k = new URLSearchParams(location.search).get('k') || '';
+  k = k.replace(/[^A-Za-z0-9_-]/g, '');
+  if (!k) {
+    document.getElementById('wait').style.display = 'none';
+    var m = document.getElementById('msg');
+    m.textContent = 'Link thiếu mã giám khảo. Vui lòng mở đúng link BTC đã gửi riêng cho bạn.';
+    m.style.display = 'flex';
+    document.getElementById('direct').style.display = 'none';
+  } else {
+    var src = EXEC + '?k=' + encodeURIComponent(k);
+    document.getElementById('direct').href = src;
+    var f = document.createElement('iframe');
+    f.id = 'app';
+    f.src = src;
+    f.title = 'Phiếu chấm thi';
+    f.allow = 'clipboard-write';
+    f.onload = function () { document.getElementById('wait').style.display = 'none'; };
+    document.body.appendChild(f);
+  }
+</script>
+</body>
+</html>
