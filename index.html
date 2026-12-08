@@ -25,7 +25,7 @@
   var EXEC = 'https://script.google.com/macros/s/AKfycbzPowoWwASXIHVd8Pqff8UYT0rjuMRaTJnFIZ_bv3eD_RuKKoKHq5leDc12Iv7iWfi1Qg/exec';
 
   var q = new URLSearchParams(location.search);
-  var c = (q.get('c') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+  var c = (q.get('khoa') || q.get('c') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
   var k = (q.get('k') || '').replace(/[^A-Za-z0-9_-]/g, '');
   function bao(t) {
     document.getElementById('wait').style.display = 'none';
@@ -35,7 +35,8 @@
   if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(EXEC)) bao('Hệ thống chấm thi đang được cập nhật. Vui lòng thử lại sau ít phút.');
   else if (!c || !k) bao('Link chưa đúng (thiếu mã khóa hoặc mã giám khảo). Vui lòng mở đúng link BTC đã gửi riêng cho bạn.');
   else {
-    var src = EXEC + '?c=' + encodeURIComponent(c) + '&k=' + encodeURIComponent(k);
+    var src = EXEC + '?khoa=' + encodeURIComponent(c)   // không dùng 'c' – Google giữ riêng
+     + '&k=' + encodeURIComponent(k);
     document.getElementById('direct').href = src;
     var f = document.createElement('iframe');
     f.id = 'app'; f.src = src; f.title = 'Phiếu chấm thi'; f.allow = 'clipboard-write';
