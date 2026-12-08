@@ -20,26 +20,25 @@
 <div id="wait">Đang mở phiếu chấm…</div>
 <div id="msg"></div>
 <script>
-  // ===== CẤU HÌNH: link /exec của web app (Apps Script → Triển khai → Quản lý các bản triển khai) =====
-  // Khi chuyển sang tài khoản admin@ hoặc triển khai mới, chỉ cần sửa dòng này.
-  var EXEC = 'https://script.google.com/macros/s/AKfycbwV8sOvA63voZQZdiJAbzzUTBK5EjZ4hOxXTkVL7wr2HMlSjvw-DJ7i9gOxN38O9kYq/exec';
+  // ===== CẤU HÌNH: link /exec của WEB APP TRUNG TÂM (file "EWIT – Danh bạ kỳ thi") =====
+  // Mọi khóa thi dùng chung 1 link này. Chuyển tài khoản / triển khai mới: chỉ sửa dòng dưới.
+  var EXEC = 'DAN_LINK_EXEC_WEB_APP_TRUNG_TAM_VAO_DAY';
 
-  var k = new URLSearchParams(location.search).get('k') || '';
-  k = k.replace(/[^A-Za-z0-9_-]/g, '');
-  if (!k) {
+  var q = new URLSearchParams(location.search);
+  var c = (q.get('c') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+  var k = (q.get('k') || '').replace(/[^A-Za-z0-9_-]/g, '');
+  function bao(t) {
     document.getElementById('wait').style.display = 'none';
-    var m = document.getElementById('msg');
-    m.textContent = 'Link thiếu mã giám khảo. Vui lòng mở đúng link BTC đã gửi riêng cho bạn.';
-    m.style.display = 'flex';
+    var m = document.getElementById('msg'); m.textContent = t; m.style.display = 'flex';
     document.getElementById('direct').style.display = 'none';
-  } else {
-    var src = EXEC + '?k=' + encodeURIComponent(k);
+  }
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(EXEC)) bao('Hệ thống chấm thi đang được cập nhật. Vui lòng thử lại sau ít phút.');
+  else if (!c || !k) bao('Link chưa đúng (thiếu mã khóa hoặc mã giám khảo). Vui lòng mở đúng link BTC đã gửi riêng cho bạn.');
+  else {
+    var src = EXEC + '?c=' + encodeURIComponent(c) + '&k=' + encodeURIComponent(k);
     document.getElementById('direct').href = src;
     var f = document.createElement('iframe');
-    f.id = 'app';
-    f.src = src;
-    f.title = 'Phiếu chấm thi';
-    f.allow = 'clipboard-write';
+    f.id = 'app'; f.src = src; f.title = 'Phiếu chấm thi'; f.allow = 'clipboard-write';
     f.onload = function () { document.getElementById('wait').style.display = 'none'; };
     document.body.appendChild(f);
   }
