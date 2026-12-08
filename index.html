@@ -39,6 +39,9 @@
      + '&k=' + encodeURIComponent(k);
     document.getElementById('direct').href = src;
     var f = document.createElement('iframe');
+    // credentialless: mở khung KHÔNG mang phiên đăng nhập Google → tránh lỗi "không thể mở tệp"
+    // khi trình duyệt đăng nhập nhiều tài khoản (Chrome/Edge). Web app để "Bất kỳ ai" nên không cần đăng nhập.
+    f.setAttribute('credentialless', '');
     f.id = 'app'; f.src = src; f.title = 'Phiếu chấm thi'; f.allow = 'clipboard-write';
     f.onload = function () { document.getElementById('wait').style.display = 'none'; };
     document.body.appendChild(f);
